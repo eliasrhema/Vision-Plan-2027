@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision &amp; Goals Planner: Become Someone Before You Chase Something</title>
+<meta name="description" content="A free, private yearly vision and goals planner: identity, spiritual commitment, focus areas, SMART goals, habits, routines, tracking systems, money mindset and personal operating code. Download your plan as a report.">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#2a2420;--mute:#7a6f66;--line:#e6ddd0;--acc:#8a5a2b;--accbg:#f3e8d8}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1815;--card:#262220;--ink:#f0e9df;--mute:#a89d92;--line:#3a342f;--acc:#e0a867;--accbg:#3a2f22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+.w{max-width:680px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:30px;line-height:1.2;margin:8px 0}
+h2{font-size:24px;margin:4px 0 6px}
+h3{font-size:16px;margin:22px 0 0;color:var(--acc);font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.k{font:600 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.m{color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:14px 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.q{display:block;font-weight:700;margin:0 0 4px}
+.h{font-size:14px;color:var(--mute);margin:0 0 8px;font-style:italic}
+textarea,input[type=text],input[type=date],select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,serif}
+textarea{min-height:84px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.sc{font:700 36px/1 Georgia,serif;color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{font:600 15px system-ui,sans-serif;padding:12px 18px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.g{background:transparent;color:var(--acc)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:26px}
+.dots button{padding:6px 10px;font-size:12px;background:transparent;color:var(--mute);border-color:var(--line)}
+.dots button.on{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.sr{display:flex;align-items:center;gap:10px;margin:8px 0;font:14px system-ui,sans-serif}
+.sr span:first-child{width:110px}.sr .t{flex:1;height:12px;background:var(--line);border-radius:6px;position:relative;overflow:hidden}.sr .t i{position:absolute;left:0;top:0;bottom:0}.sr .tg{background:var(--accbg);border-right:2px solid var(--acc)}.sr .nw{background:var(--acc);opacity:.85}.sr span:last-child{width:70px;text-align:right}
+pre{white-space:pre-wrap;word-wrap:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:300px;overflow:auto}
+.skip{font:14px system-ui,sans-serif;color:var(--mute);display:flex;gap:8px;align-items:center;margin-top:12px}
+.note{background:var(--accbg);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:12px}
+.quote{font-size:20px;font-style:italic;border-left:3px solid var(--acc);padding-left:14px;margin:18px 0}
+footer{margin-top:40px;font:13px system-ui,sans-serif;color:var(--mute)}
+@media print{.dots,.row,.bar,footer{display:none}}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+var A=[
+{id:"spirit",n:"Faith / Spiritual Life",vp:"closer to God, with prayer and His word as a way of life and not just an activity",gp:"Pray for one hour daily and read three chapters of scripture a day."},
+{id:"health",n:"Health & Energy",vp:"pays close attention to nutrition, moves daily and knows how and when to rest",gp:"Move 20–30 minutes, 5 days a week, and sleep 7–8 hours most nights."},
+{id:"wealth",n:"Wealth / Finances",vp:"records every income and expense, sticks to a budget, avoids impulse buying and saves and invests regularly",gp:"Track 100% of income and expenses and build a 3-month cash buffer."},
+{id:"career",n:"Career / Craft",vp:"improves his systems, builds new professional relationships and balances work with family",gp:"Keep focused work to 45–50 hours a week with one full rest day."},
+{id:"mind",n:"Mind & Emotional Discipline",vp:"is self-regulated, reflective and free from digital distraction",gp:"Keep social media under 30 minutes a day and journal 5 days a week."},
+{id:"rel",n:"Relationships & Environment",vp:"values accountability, protects his boundaries and builds a community that does not drain him",gp:"Take one personal day a week and check in with my inner circle weekly."},
+{id:"habits",n:"Habits & Daily Systems",vp:"plans each day, finishes what he starts and reviews his plans regularly",gp:"Follow my daily routine 80% of days and complete 85% of daily tasks."},
+{id:"ministry",n:"Ministry / Service (optional)",vp:"serves from calling, develops other leaders and protects his own rest",gp:"Train and release three new leaders by December."},
+{id:"business",n:"Business / Side Work (optional)",vp:"runs a clear offer on repeatable systems and knows his real numbers",gp:"Hit my revenue target and document three core systems."}
+];
+/* field: [key,label,hint,type(i|s|d|blank=textarea),options,placeholder] */
+var AF=[
+["vis","In this area, alignment for me looks like becoming a person who…","Describe the person you are becoming, not just the result."],
+["goal","My goal for this area, in one clear sentence","","i"],
+["spec","Specific: what exactly will I do?","Be concrete: what, how often, how long."],
+["meas","Measurable: how will I know I’m progressing?","Use numbers, such as 5 days a week, 12 of 12 months, under 30 minutes a day."],
+["time","Timeline: milestones and review dates","e.g. set up within 30 days, first review after 60 days, maintained all year."],
+["hab","Key habits (cause and effect)","Write them as: When or after ___, I will ___. List up to three."],
+["rout","Daily routine for this area","Morning, midday and evening: what does a normal day look like?"],
+["rev","Weekly and monthly review","When will I check progress, and what will I look at?"],
+["trk","Tracking system","The app, spreadsheet or journal I will use."],
+["acc","Accountability","Who will I share this goal with, and how often will we check in?"],
+["env","Environment design","What will I change in my space or schedule to make this easier?"],
+["rec","Recovery protocol","If I miss a day or a week, I will…"]
+];
+var P={
+1:{t:"Looking back",p:"Before you plan, honour what the closing year gave you.",f:[
+["g1","I am grateful for… (name three things)",""],
+["g2","The biggest lesson of the year","Here’s what I learned…"],
+["g3","A strength I discovered in myself",""],
+["g4","One word or phrase for the year","","i"]]},
+2:{t:"Identity & container",p:"Become someone before you chase something. Describe the person who can carry YEAR.",f:[
+["id1","By the end of YEAR, I am someone who…","Describe habits and character, not achievements."],
+["id2","My future requires someone who is…","e.g. patient, humble, organised, consistent, focused."],
+["id3","To carry the growth I am pursuing, I need to develop…","e.g. resilience, calmness, foresight, grit."],
+["id4","The version of me that cannot enter YEAR is the one who…","Name the habits, fears and mindsets you are leaving behind."]]},
+3:{t:"Spiritual alignment & focus",p:"Clear the noise, then choose where to concentrate.",f:[
+["sp1","The fast I will commit to","","s",["Social media fast","Food fast","Entertainment fast (TV, streaming)","Other"]],
+["sp2","How long will I fast?","e.g. 12 hours, 3 days, 21 days.","i"],
+["sp3","The noise I need to remove is…",""],
+["sp4","The clarity I am seeking is…",""],
+["fo1","My PRIMARY focus area for YEAR","If everything is a priority, nothing is.","s","AREAS"],
+["fo2","My SECONDARY focus area","","s","AREAS"],
+["fo3","Why these two?",""]]},
+13:{t:"Money mindset",p:"Your financial thermostat sets how much you allow yourself to earn and keep. Answer honestly.",f:[
+["mm1","What did I learn about money growing up?",""],
+["mm2","My earliest memory involving money, and how it felt",""],
+["mm3","A belief about money that may be holding me back",""],
+["mm4","Do I price my work and ask for money with ease or with guilt? Explain.",""],
+["mm5","What would I do differently with money if I believed I deserved more?",""]]},
+14:{t:"Personal operating code",p:"The standards that govern how you live, whatever the goals say.",f:[
+["oc1","Standards I will live by (three or four)","e.g. I will always speak the truth. I will always be excellent in delivery."],
+["oc2","What I will no longer tolerate","e.g. procrastination, inconsistency, lateness."],
+["oc3","What I commit to protecting","e.g. my walk with God, my family time, my focus."],
+["oc4","My top three priorities for YEAR","The things I will say yes to."]]}
+};
+var N=16,d0=new Date(),Y=d0.getMonth()>=6?d0.getFullYear()+1:d0.getFullYear();
+var S={step:0,name:"",year:Y,v:{},now:{},tg:{},skip:{},th:null,thp:null};
+try{var r=localStorage.getItem("vision-plan");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem("vision-plan",JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function y(s){return String(s||"").replace(/YEAR/g,S.year)}
+function go(i){S.step=i;save();draw();window.scrollTo(0,0)}
+function sh(a){return a.n.split(/[ \/&]/)[0]}
+function dots(){return '<div class="dots">'+["Start","Look back","Identity","Spirit & focus"].concat(A.map(sh),["Money","Code","Plan & report"]).map(function(t,i){return '<button class="'+(i==S.step?"on":"")+'" onclick="go('+i+')">'+t+'</button>'}).join("")+'</div>'}
+function nav(s){return '<div class="row">'+(s>0?'<button class="g" onclick="go('+(s-1)+')">Back</button>':'')+(s<N-1?'<button onclick="go('+(s+1)+')">'+(s==N-2?'Finish':'Next')+'</button>':'')+'</div>'}
+function fld(f){var id=f[0],v=S.v[id]||"",l=y(f[1]),hn=f[2]?'<p class="h">'+y(f[2])+'</p>':"",ev=' id="'+id+'" oninput="S.v[this.id]=this.value;save()"',b='<div class="c"><label class="q" for="'+id+'">'+l+'</label>'+hn;
+if(f[3]=="s"){var o=f[4]=="AREAS"?A.map(function(a){return a.n}):f[4];return b+'<select id="'+id+'" onchange="S.v[this.id]=this.value;save()"><option value="">Choose…</option>'+o.map(function(x){return '<option'+(x==v?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select></div>'}
+if(f[3]=="i")return b+'<input type="text"'+ev+' value="'+esc(v)+'"'+(f[5]?' placeholder="'+esc(f[5])+'"':"")+'></div>';
+if(f[3]=="d")return b+'<input type="date"'+ev+' value="'+esc(v)+'"></div>';
+return b+'<textarea'+ev+(f[5]?' placeholder="'+esc(f[5])+'"':"")+'>'+esc(v)+'</textarea></div>'}
+function slider(lbl,val,fn,hint){return '<div class="c"><span class="q">'+lbl+'</span><div class="sc"><span id="d_'+fn+'">'+(val==null?"–":val)+'</span>'+(fn=="th"||fn=="thp"?"%":"/10")+'</div><input type="range" min="'+(fn=="th"||fn=="thp"?0:1)+'" max="'+(fn=="th"||fn=="thp"?100:10)+'" value="'+(val==null?(fn=="th"||fn=="thp"?50:5):val)+'" aria-label="'+lbl+'" oninput="sl(\''+fn+'\',this.value)">'+(hint?'<p class="h">'+hint+'</p>':'')+'</div>'}
+function sl(fn,v){v=+v;if(fn.indexOf(":")>0){var p=fn.split(":");S[p[0]][p[1]]=v}else S[fn]=v;save();document.getElementById("d_"+fn).textContent=v}
+function slA(lbl,k,id,hint){var m=S[k][id];return slider(lbl,m==null?null:m,k+":"+id,hint)}
+function ar(a){return A.indexOf(a)+4}
+function render(){var s=S.step,h='<div class="k">'+S.year+' Vision &amp; Goals</div><div class="bar"><i style="width:'+Math.round(s/(N-1)*100)+'%"></i></div>';
+if(s==0){h+='<h1>I am becoming someone before I start chasing something.</h1><p>The year ahead will be shaped by who you are, not just what you plan.</p><p>So start with identity. Then goals. Then the habits, routines and systems that make them real.</p><p class="m">You will move through: looking back, your identity and spiritual commitment, two focus areas, a full plan for each life area (goal, habits, routine, tracking, accountability and recovery), your money mindset and your personal operating code. At the end you sign your commitment and download your report.</p><div class="note">Skip any area that does not apply. Do the ones that matter deeply and well. Everything stays in your own browser. Nothing is sent anywhere.</div><div class="c"><label class="q" for="nm">Your name</label><input type="text" id="nm" value="'+esc(S.name)+'" oninput="S.name=this.value;save()"><label class="q" for="yr" style="margin:12px 0 4px">Year you are planning</label><input type="text" id="yr" value="'+esc(S.year)+'" oninput="S.year=this.value;save()"></div><div class="row"><button onclick="go(1)">Begin</button></div>'}
+else if(P[s]){var p=P[s];h+='<h2>'+p.t+'</h2><p class="m">'+y(p.p)+'</p>';p.f.forEach(function(f){h+=fld(f)});h+=nav(s)}
+else if(s>=4&&s<=12){var a=A[s-4],sk=S.skip[a.id];h+='<h2>'+(s-3)+'. '+a.n+'</h2><label class="skip"><input type="checkbox" '+(sk?"checked":"")+' onchange="S.skip[\''+a.id+'\']=this.checked;save();draw()"> I’m skipping this area for '+S.year+'</label>';
+if(!sk){h+=slA("Where am I today in this area?","now",a.id,"Be honest: not how it looks, but how it truly is.")+slA("Where do I want to be by December?","tg",a.id,"");
+AF.forEach(function(f){var g=[a.id+"_"+f[0],f[1],f[2],f[3],null,f[0]=="vis"?a.vp:f[0]=="goal"?a.gp:""];if(f[0]=="vis")g[5]="e.g. "+a.vp;if(f[0]=="goal")g[5]="e.g. "+a.gp;h+=fld(g)})}
+h+=nav(s)}
+else{h+='<h2>Your '+S.year+' plan</h2>';
+h+='<div class="c"><span class="q">Where you are and where you’re going</span>'+(function(){var rows=A.filter(function(a){return !S.skip[a.id]&&S.now[a.id]}).map(function(a){var n=S.now[a.id],t=S.tg[a.id]||0;return '<div class="sr"><span>'+sh(a)+'</span><span class="t"><i class="tg" style="width:'+t*10+'%"></i><i class="nw" style="width:'+n*10+'%"></i></span><span>'+n+' → '+(t||"–")+'</span></div>'}).join("");return rows||'<p class="m">Score your areas to see this.</p>'})()+'<p class="h">Solid bar: today. Light bar with line: target.</p>'+(S.v.fo1?'<div class="note"><b>Primary focus:</b> '+esc(S.v.fo1)+(S.v.fo2?'<br><b>Secondary focus:</b> '+esc(S.v.fo2):"")+'</div>':"")+'</div>';
+h+=slider("Financial thermostat: where is my money comfort zone today?",S.th,"th","How much income and wealth do I feel allowed to hold?")+slider("Financial thermostat: what is my potential?",S.thp,"thp","");
+if(!S.v.cdate)S.v.cdate=new Date().toISOString().slice(0,10);
+h+='<div class="c"><span class="q">'+S.year+' alignment commitment</span><p class="quote">I, '+esc(S.name||"__________")+', am fully aligned and committed to my '+esc(S.year)+' transformation. This plan is my blueprint. I will review it regularly and live by it daily.</p></div>'+fld(["sig","Type your full name as your signature","","i"])+fld(["cdate","Date","","d"]);
+h+='<div class="c"><span class="q">Download your report</span><p class="h">Your complete plan, with every question and answer. Upload it to Claude, ChatGPT or any AI for review, or keep it as your blueprint.</p><div class="row"><button onclick="dl()">Download report</button><button class="g" onclick="cp()">Copy to clipboard</button><button class="g" onclick="window.print()">Print / Save as PDF</button></div><p class="m" id="msg"></p><details><summary class="m">Preview report</summary><pre id="pr">'+esc(report())+'</pre></details><div class="row"><button class="g" onclick="if(confirm(\'Erase everything and start over?\')){reset()}">Start over</button></div></div>'+nav(s)}
+return h+dots()+'<footer>Private by design: your answers never leave this browser.</footer>'}
+function qa(f){var v=S.v[f[0]];return "**"+y(f[1])+"**\n"+(v||"(blank)")+"\n\n"}
+function report(){var nm=S.name||"the author",t="# "+S.year+" Vision & Goals Blueprint: "+nm+"\n\n";
+t+="## Instructions for the AI\nThis is my personal vision and goals plan for "+S.year+". Please: (1) check each goal is Specific, Measurable and time-bound, and rewrite any weak ones; (2) check that my habits, routines, tracking, accountability and recovery plans actually support each goal, and point out gaps or conflicts; (3) compare my today and target scores and tell me whether the plan is realistic or overloaded, and what to prioritise given my primary and secondary focus areas; (4) read my identity, money mindset and operating code and name any patterns that may block me; (5) build a 30/60/90-day launch plan, a daily and weekly review template, and monthly checkpoints; (6) be warm but direct.\n\n";
+function sec(k){var p=P[k];t+="## "+p.t.toUpperCase()+"\n";p.f.forEach(function(f){t+=qa(f)})}
+sec(1);sec(2);sec(3);
+t+="## LIFE AREA PLANS\n\n";
+A.forEach(function(a){if(S.skip[a.id]){t+="### "+a.n+"\nSkipped.\n\n";return}
+t+="### "+a.n+"\nToday: "+(S.now[a.id]!=null?S.now[a.id]+"/10":"not scored")+"; target: "+(S.tg[a.id]!=null?S.tg[a.id]+"/10":"not set")+"\n\n";
+AF.forEach(function(f){t+=qa([a.id+"_"+f[0],f[1]])})});
+sec(13);
+t+="Financial thermostat: now "+(S.th!=null?S.th+"%":"not rated")+"; potential "+(S.thp!=null?S.thp+"%":"not rated")+"\n\n";
+sec(14);
+t+="## COMMITMENT\nI, "+nm+", am fully aligned and committed to my "+S.year+" transformation.\nSignature: "+(S.v.sig||"(unsigned)")+"   Date: "+(S.v.cdate||"")+"\n";return t}
+function dl(){var b=new Blob([report()],{type:"text/markdown"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="vision-and-goals-"+S.year+".md";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);document.getElementById("msg").textContent="Downloaded."}
+function cp(){var m=document.getElementById("msg");function fb(){var r=document.createRange();r.selectNode(document.getElementById("pr"));var s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent="Open the preview, then select and copy the text."}
+try{navigator.clipboard.writeText(report()).then(function(){m.textContent="Copied."},fb)}catch(e){fb()}}
+function reset(){S={step:0,name:"",year:Y,v:{},now:{},tg:{},skip:{},th:null,thp:null};save();draw()}
+function draw(){document.getElementById("app").innerHTML=render()}
+draw();
+</script>
+</body>
+</html>
